@@ -239,8 +239,14 @@
   }
   .lang{
     top:calc(14px + env(safe-area-inset-top)); inset-inline-end:max(14px, calc(50vw - 246px));
-    min-height:40px; padding:2px 18px; border-radius:999px; font-family:"Amiri","EB Garamond",serif; font-size:1.05rem;
+    display:flex; gap:2px; padding:3px; border-radius:6px; cursor:default;
   }
+  html[dir="rtl"] .lang{flex-direction:row-reverse}   /* EN stays on the left, AR on the right */
+  .lang button{
+    min-width:44px; height:34px; padding:0 8px; border:0; border-radius:3px; background:none; color:inherit;
+    font-family:"EB Garamond",serif; font-size:1rem; line-height:1; letter-spacing:.06em; cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--gold-deep); color:var(--paper); cursor:default}
   .music{
     bottom:calc(16px + env(safe-area-inset-bottom)); inset-inline-end:max(16px, calc(50vw - 244px));
     width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; gap:3px;
@@ -349,6 +355,10 @@
   html[lang="ar"] .btn{font-family:"Aref Ruqaa","Amiri",serif; font-size:1.25rem; letter-spacing:0}
   .btn svg{display:none}
   .buttons{gap:12px}
+  /* language switch: the same fine double rule as the buttons */
+  .lang{border-color:#C9A862; box-shadow:inset 0 0 0 2px #0E1C36, inset 0 0 0 3px rgba(201,168,98,.45), 0 4px 16px rgba(0,0,0,.45) !important}
+  .lang button{font-family:"Marcellus SC","EB Garamond",serif; color:#EEDFB4}
+  .lang button[aria-pressed="true"]{background:#D9C08A; color:#0C1730}
   .error, .status{color:var(--error)}
   .lang, .music{background:rgba(14,28,54,.94); box-shadow:0 4px 16px rgba(0,0,0,.45)}
 
@@ -380,7 +390,10 @@
 </head>
 <body class="locked">
 
-<button type="button" class="lang" id="langBtn" lang="ar">العربية</button>
+<div class="lang" id="langSwitch" role="group" aria-label="Language / اللغة">
+  <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  <button type="button" data-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+</div>
 
 <!-- ============ Envelope ============ -->
 <div class="cover" id="cover">
@@ -607,7 +620,6 @@
   const TEXT = {
     en: {
       pageTitle: "Ahmed & Heba | Wedding Invitation",
-      switchTo: "العربية",
       names: 'Ahmed <span class="amp">&amp;</span> Heba',
       monogram: "A&H",
       dateShort: "27 December 2026",
@@ -667,7 +679,6 @@
     },
     ar: {
       pageTitle: "أحمد و هبة | دعوة زفاف",
-      switchTo: "English",
       names: 'أحمد <span class="amp">و</span> هبة',
       monogram: "أ و هـ",
       dateShort: "٢٧ ديسمبر ٢٠٢٦",
@@ -756,9 +767,7 @@
     all("[data-i18n-title]").forEach((el) => { el.title = t[el.dataset.i18nTitle]; });
     all("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nLabel]); });
 
-    const langBtn = $("langBtn");
-    langBtn.textContent = t.switchTo;
-    langBtn.lang = lang === "en" ? "ar" : "en";
+    all("#langSwitch button").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
 
     $("map").src = "https://maps.google.com/maps?q=" + CONFIG.mapPoint + "&z=16&hl=" + lang + "&output=embed";
 
@@ -993,8 +1002,10 @@
     $("name").focus();
   });
 
-  $("langBtn").addEventListener("click", () => {
-    applyLang(lang === "en" ? "ar" : "en");
+  $("langSwitch").addEventListener("click", (e) => {
+    const choice = e.target.closest("button[data-lang]");
+    if (!choice || choice.dataset.lang === lang) return;
+    applyLang(choice.dataset.lang);
     storage.set(lang);
   });
 
