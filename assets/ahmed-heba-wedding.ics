@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ahmed and Heba//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ahmed-heba-wedding-20261227
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T213000Z
+SUMMARY:Ahmed & Heba's Wedding | فرح أحمد و هبة
+LOCATION:Al Gawhara Hall\, Infantry House (قاعة الجوهرة - دا
+ ر المشاة)\, Cairo
+DESCRIPTION:Guests arrive 7:00 PM. The couple's entrance 8:00 PM. Dinner 9
+ :30 PM.\nMap: https://maps.app.goo.gl/trDAMktZszyDgN9d6
+URL:https://maps.app.goo.gl/trDAMktZszyDgN9d6
+END:VEVENT
+END:VCALENDAR
